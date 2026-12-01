@@ -212,7 +212,9 @@ nl:
                 none: "-"
                 minimum: "minimaal %{minimum}"
                 passed: "behaald"
-                required: "geen opdracht met een 0"
+                required:
+                    one: "cijfer hoger dan 0"
+                    other: "geen enkel cijfer een 0"
                 attempt_required:
                     one: "gemaakt en ingeleverd"
                     other: "alle opdrachten gemaakt"
@@ -256,6 +258,7 @@ nl:
                 bonus: "Bonusopdrachten komen er bovenop, tot een maximumcijfer van 10."
                 zero_weight_required: "Een opdracht met gewicht 0 is verplicht: zonder cijfer daarvoor wordt dit onderdeel een NAV."
                 deadline: "Deadline: %{deadline}."
+                single_missing_cancels: "Ontbreekt het cijfer, dan wordt geen %{final} toegekend."
             rounding:
                 title: "Afronding"
                 intro: "Het berekende eindcijfer wordt afgerond volgens de regels van de universiteit:"
@@ -266,6 +269,7 @@ nl:
                     - "alles boven de 10 wordt een 10"
                 note: "Als een onderdeel niet kon worden bepaald, wordt dat eindcijfer niet geregistreerd; andere eindcijfers die dat onderdeel niet gebruiken worden gewoon berekend. Is aan een vereiste voorwaarde niet voldaan, dan is het eindcijfer NAV."
             assignments:
+                single_required: "Is het cijfer voor \"%{name}\" een 0, dan wordt een NAV toegekend."
                 title: "Hoe elke opdracht wordt beoordeeld"
                 intro: "Nakijkers vullen de onderdelen in die staan onder 'onderdelen van het cijfer'. De formule laat zien hoe die onderdelen samen het cijfer voor de opdracht vormen. Staat er geen formule, dan vult de nakijker het cijfer rechtstreeks in."
                 automatic: "%{name} (automatisch)"

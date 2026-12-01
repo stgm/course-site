@@ -210,7 +210,9 @@ en:
                 none: "-"
                 minimum: "at least %{minimum}"
                 passed: "passed"
-                required: "no assignment graded 0"
+                required:
+                    one: "grade above 0"
+                    other: "no grade of 0"
                 attempt_required:
                     one: "attempted and submitted"
                     other: "all assignments attempted"
@@ -254,6 +256,7 @@ en:
                 bonus: "Bonus assignments are added on top, up to a maximum grade of 10."
                 zero_weight_required: "An assignment with weight 0 is required: without a grade for it, this component becomes a NAV."
                 deadline: "Deadline: %{deadline}."
+                single_missing_cancels: "If the grade is missing, no %{final} is assigned."
             rounding:
                 title: "Rounding"
                 intro: "The calculated final grade is rounded following the university rules:"
@@ -264,6 +267,7 @@ en:
                     - "anything above 10 becomes 10"
                 note: "If a component could not be determined, that final grade is not registered; other final grades that do not use the component are still calculated. If a required condition was not met, the final grade is NAV."
             assignments:
+                single_required: "If the grade for \"%{name}\" is 0, a NAV is assigned."
                 title: "How each assignment is graded"
                 intro: "Graders enter the parts listed under 'parts of the grade'. The formula shows how those parts are combined into the grade for the assignment. Where no formula is given, the grader enters the grade directly."
                 automatic: "%{name} (automatic)"

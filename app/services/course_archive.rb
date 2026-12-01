@@ -518,7 +518,7 @@ class CourseArchive
 
         components.each_key do |component_name|
             next if described.include?(component_name)
-            describe_component(pdf, config, component_name)
+            describe_component(pdf, config, component_name, final_name)
             described << component_name
         end
         pdf.move_down 6
@@ -552,7 +552,9 @@ class CourseArchive
         elsif component["minimum"]
             conditions << t("archive.final_grades.condition.minimum", minimum: component["minimum"])
         end
-        conditions << t("archive.final_grades.condition.required") if component["required"]
+        if component["required"]
+            conditions << t("archive.final_grades.condition.required", count: component["submits"].to_h.size)
+        end
         if component["type"].in?([ "pass_all", "pass_any", "pass_first", "pass_last" ])
             conditions << t("archive.final_grades.condition.#{component['type']}", count: component["submits"].to_h.size)
         end
@@ -642,7 +644,7 @@ class CourseArchive
         config.grades[submits.keys.first].to_h["type"] == "pass"
     end
 
-    def describe_component(pdf, config, component_name)
+    def describe_component(pdf, config, component_name, final_name)
         component = config.components[component_name]
         if component.blank?
             pdf.text pdf_safe(t("archive.final_grades.component_undefined", name: component_name)),
@@ -665,7 +667,7 @@ class CourseArchive
         end
 
         # the note about a required pass already says what happens below the minimum
-        rules = component_rules(component, skip_minimum: single_pass_required?(component, config))
+        rules = component_rules(component, final_name, skip_minimum: single_pass_required?(component, config))
         rules.unshift(single_submit_note(component, config)) if single
         rules = rules.compact
         if rules.any?
@@ -705,15 +707,15 @@ class CourseArchive
 
     # the exceptions and extra conditions that User::FinalGradeCalculator applies
     #
-    def component_rules(component, skip_minimum: false)
+    def component_rules(component, final_name, skip_minimum: false)
         rules = []
         rules << rule(:minimum, minimum: component["minimum"]) if component["minimum"] && !skip_minimum
         rules << rule(:maximum, maximum: component["maximum"]) if component["maximum"]
         rules << rule(:attempt_required, count: component["submits"].size) if component["attempt_required"]
         # when every assignment must have been attempted, what happens to a missing
         # grade has already been said
-        rules << missing_rule(component) unless component["attempt_required"]
-        rules << rule(:required) if component["required"]
+        rules << missing_rule(component, final_name) unless component["attempt_required"]
+        rules << required_rule(component) if component["required"]
         rules << rule(:drop_lowest) if component["drop"].to_s == "lowest"
         rules << rule(:bonus) if component["bonus"].present?
         rules << rule(:zero_weight_required) if component["type"] == "points" && component["submits"].value?(0)
@@ -725,11 +727,11 @@ class CourseArchive
     # `fill_missing` only has meaning for the average strategy, because points are
     # always counted as 0 when missing, and the maximum strategy always cancels
     #
-    def missing_rule(component)
+    def missing_rule(component, final_name)
         if component["type"] == "points"
             return rule(:missing_scores_zero, count: component["submits"].to_h.size)
         end
-        return rule(:missing_cancels) if component["type"] == "maximum"
+        return missing_cancels_rule(component, final_name) if component["type"] == "maximum"
         # a pass/fail component waits: only a failed assignment is a definitive result
         return rule(:missing_undecided) if component["type"] == "pass_all"
         return rule(:missing_undecided_any) if component["type"] == "pass_any"
@@ -738,10 +740,34 @@ class CourseArchive
         return rule(:resit_not_made) if component["type"] == "pass_last"
 
         fill = component["fill_missing"]
-        return rule(:missing_cancels) if fill.blank?
+        return missing_cancels_rule(component, final_name) if fill.blank?
         return rule(:missing_counts_as, value: fill) if fill.is_a?(Numeric)
 
         rule(:missing_allowed)
+    end
+
+    # says which final grade is not assigned when the only assignment of the component
+    # is missing, because "any of the assignments" reads as a mistake there. A component
+    # is described once, under the first final grade that uses it, so that is the one named
+    #
+    def missing_cancels_rule(component, final_name)
+        return rule(:missing_cancels) unless single_submit_name(component)
+
+        rule(:single_missing_cancels, final: final_name)
+    end
+
+    # names the assignment when the component has only one, for the same reason
+    #
+    def required_rule(component)
+        name = single_submit_name(component)
+        name ? rule(:single_required, name: name) : rule(:required)
+    end
+
+    # returns the name of the only assignment in the component, or nil when there are more
+    #
+    def single_submit_name(component)
+        submits = component["submits"].to_h
+        submits.keys.first if submits.size == 1
     end
 
     def rule(name, **options)
