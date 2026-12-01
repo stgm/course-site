@@ -244,6 +244,7 @@ nl:
                     one: "Het onderdeel moet zijn gemaakt en ingeleverd; ontbreekt het, dan wordt het eindcijfer niet berekend."
                     other: "Alle opdrachten moeten zijn gemaakt; ontbreekt er één, dan wordt het eindcijfer niet berekend."
                 missing_cancels: "Ontbreekt het cijfer voor een van de opdrachten, dan wordt het eindcijfer niet berekend."
+                single_missing_cancels: "Ontbreekt het cijfer, dan wordt geen %{final} toegekend."
                 missing_scores_zero:
                     one: "Als de opdracht helemaal niet gemaakt is levert deze 0 punten op."
                     other: "Een opdracht die ontbreekt levert 0 punten op."
@@ -254,11 +255,11 @@ nl:
                 attempt_not_made: "De pogingen worden geteld in de volgorde hierboven, en de eerste die de student heeft gedaan bepaalt dit onderdeel. Zolang er geen poging is gedaan wordt er helemaal geen cijfer geregistreerd."
                 resit_not_made: "Dit is de herkansing: de meest recente poging na de eerste bepaalt het resultaat, en een poging daartussen wordt overschreven, wat in de notities bij het cijfer wordt vastgelegd. Zolang er geen tweede poging is gedaan wordt er helemaal geen cijfer geregistreerd."
                 required: "Een opdracht met een 0 maakt het eindcijfer NAV."
+                single_required: "Is het cijfer voor \"%{name}\" een 0, dan wordt een NAV toegekend."
                 drop_lowest: "Het laagste cijfer voor een opdracht telt niet mee."
                 bonus: "Bonusopdrachten komen er bovenop, tot een maximumcijfer van 10."
                 zero_weight_required: "Een opdracht met gewicht 0 is verplicht: zonder cijfer daarvoor wordt dit onderdeel een NAV."
                 deadline: "Deadline: %{deadline}."
-                single_missing_cancels: "Ontbreekt het cijfer, dan wordt geen %{final} toegekend."
             rounding:
                 title: "Afronding"
                 intro: "Het berekende eindcijfer wordt afgerond volgens de regels van de universiteit:"
@@ -269,7 +270,6 @@ nl:
                     - "alles boven de 10 wordt een 10"
                 note: "Als een onderdeel niet kon worden bepaald, wordt dat eindcijfer niet geregistreerd; andere eindcijfers die dat onderdeel niet gebruiken worden gewoon berekend. Is aan een vereiste voorwaarde niet voldaan, dan is het eindcijfer NAV."
             assignments:
-                single_required: "Is het cijfer voor \"%{name}\" een 0, dan wordt een NAV toegekend."
                 title: "Hoe elke opdracht wordt beoordeeld"
                 intro: "Nakijkers vullen de onderdelen in die staan onder 'onderdelen van het cijfer'. De formule laat zien hoe die onderdelen samen het cijfer voor de opdracht vormen. Staat er geen formule, dan vult de nakijker het cijfer rechtstreeks in."
                 automatic: "%{name} (automatisch)"

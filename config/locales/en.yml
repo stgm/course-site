@@ -242,6 +242,7 @@ en:
                     one: "The assignment must have been attempted and submitted; if it is missing, the final grade is not calculated."
                     other: "All assignments must have been attempted; if any is missing, the final grade is not calculated."
                 missing_cancels: "If the grade for any assignment is missing, the final grade is not calculated."
+                single_missing_cancels: "If the grade is missing, no %{final} is assigned."
                 missing_scores_zero:
                     one: "If the assignment was not made at all, it scores 0 points."
                     other: "An assignment that is missing scores 0 points."
@@ -252,11 +253,11 @@ en:
                 attempt_not_made: "The attempts are counted in the order listed above, and the first one the student made determines this component. As long as no attempt has been made, no grade is registered at all."
                 resit_not_made: "This is the resit registration: the most recent attempt the student made after the first one determines it, and an attempt in between is overwritten, which is recorded in the notes on the grade. As long as no second attempt has been made, no grade is registered at all."
                 required: "Any assignment graded 0 makes the final grade NAV."
+                single_required: "If the grade for \"%{name}\" is 0, a NAV is assigned."
                 drop_lowest: "The lowest assignment grade is dropped."
                 bonus: "Bonus assignments are added on top, up to a maximum grade of 10."
                 zero_weight_required: "An assignment with weight 0 is required: without a grade for it, this component becomes a NAV."
                 deadline: "Deadline: %{deadline}."
-                single_missing_cancels: "If the grade is missing, no %{final} is assigned."
             rounding:
                 title: "Rounding"
                 intro: "The calculated final grade is rounded following the university rules:"
@@ -267,7 +268,6 @@ en:
                     - "anything above 10 becomes 10"
                 note: "If a component could not be determined, that final grade is not registered; other final grades that do not use the component are still calculated. If a required condition was not met, the final grade is NAV."
             assignments:
-                single_required: "If the grade for \"%{name}\" is 0, a NAV is assigned."
                 title: "How each assignment is graded"
                 intro: "Graders enter the parts listed under 'parts of the grade'. The formula shows how those parts are combined into the grade for the assignment. Where no formula is given, the grader enters the grade directly."
                 automatic: "%{name} (automatic)"
