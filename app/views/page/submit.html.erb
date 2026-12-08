@@ -7,10 +7,11 @@
         data:
         {
             turbo: "false",
-            controller: "form-cache form-size-validator",
+            controller: "form-cache form-size-validator file-drop-guard",
             form_cache_target: "form",
             form_size_validator_max_size_mb_value: "9",
-            action: "input->form-cache#saveToLocalStorage submit->form-size-validator#validate submit->form-cache#clearLocalStorage"
+            file_drop_guard_message_value: t('submit.folders_not_supported'),
+            action: "input->form-cache#saveToLocalStorage submit->form-size-validator#validate submit->form-cache#clearLocalStorage drop->file-drop-guard#drop"
         },
         class: 'was-validated'
     }
